@@ -1,7 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { NavigationContainer } from '@react-navigation/native';
-
+import { DrawerActions, NavigationContainer } from '@react-navigation/native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 
 import Principal from '../Telas/Principal'
 import Tela1 from '../Telas/Tela1'
@@ -16,7 +16,7 @@ function StackNavigator(){
     return (
         <Stack.Navigator screenOptions={{headerShown: false}}>
             
-            <Stack.Screen name="Principal" component={Drwe} />
+            <Stack.Screen name="Principal" component={Principal} />
             <Stack.Screen name="Tela1" component={Tela1} />
             <Stack.Screen name="Tela2" component={Tela2} />
             <Stack.Screen name="Tela3" component={Tela3} />

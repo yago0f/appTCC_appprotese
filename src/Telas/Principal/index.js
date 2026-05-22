@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, ScrollView } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  Image,
+  ScrollView
+} from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
 
@@ -22,28 +30,24 @@ export default function Principal() {
 
   return (
     <View style={styles.wrapper}>
-      <ScrollView
-        style={styles.container}
-        contentContainerStyle={{ paddingBottom: 40 }}
-        showsVerticalScrollIndicator={true}
-      >
+      <ScrollView style={styles.container}>
 
-        
         <TouchableOpacity
           style={styles.menu}
           onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
         >
-          <MaterialIcons name="menu" size={35} color="white" />
+          <MaterialIcons name="menu" size={28} color="white" />
         </TouchableOpacity>
-        
+
         <View style={styles.top}>
-          <Text style={styles.logo}>
+          <View style={styles.logoRow}>
             <Image
               source={require('../../../assets/logo.png')}
               style={styles.img_logo}
             />
-            RebirthProsthetics
-          </Text>
+            <Text style={styles.logoText}>RebirthProsthetics</Text>
+          </View>
+
           <Text style={styles.title}>Comece Agora</Text>
           <Text style={styles.subtitle}>
             Crie sua conta ou faça log in e explore sobre o app
@@ -53,21 +57,23 @@ export default function Principal() {
         <View style={styles.card}>
 
           <View style={styles.tabs}>
-
             <TouchableOpacity
               style={abaAtiva === 'login' ? styles.tabActive : styles.tab}
               onPress={() => trocarAba('login')}
             >
-              <Text style={abaAtiva === 'login' ? styles.tabTextActive : styles.tabText}>Log In</Text>
+              <Text style={abaAtiva === 'login' ? styles.tabTextActive : styles.tabText}>
+                Log In
+              </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={abaAtiva === 'signup' ? styles.tabActive : styles.tab}
               onPress={() => trocarAba('signup')}
             >
-              <Text style={abaAtiva === 'signup' ? styles.tabTextActive : styles.tabText}>Sign Up</Text>
+              <Text style={abaAtiva === 'signup' ? styles.tabTextActive : styles.tabText}>
+                Sign Up
+              </Text>
             </TouchableOpacity>
-
           </View>
 
           {abaAtiva === 'login' && (
@@ -82,15 +88,31 @@ export default function Principal() {
 
               <Text style={styles.label}>Senha</Text>
               <TextInput
-                placeholder="senha"
+                placeholder="digite a senha"
                 value={senha}
                 onChangeText={setSenha}
                 secureTextEntry
                 style={styles.input}
               />
 
-              <TouchableOpacity style={styles.button}>
-                <Text style={styles.buttonText}>Log In</Text>
+              <TouchableOpacity style={styles.buttonPrimary}>
+                <Text style={styles.buttonPrimaryText}>Entrar</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.buttonSocial}>
+                <Image
+                  source={require('../../../assets/google.png')}
+                  style={styles.iconSocial}
+                />
+                <Text style={styles.buttonSocialText}>Continue com Google</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.buttonSocial}>
+                <Image
+                  source={require('../../../assets/facebook.png')}
+                  style={styles.iconSocial}
+                />
+                <Text style={styles.buttonSocialText}>Continue com Facebook</Text>
               </TouchableOpacity>
             </>
           )}
@@ -121,16 +143,16 @@ export default function Principal() {
                 style={styles.input}
               />
 
-              <Text style={styles.label}>Password</Text>
+              <Text style={styles.label}>Senha</Text>
               <TextInput
-                placeholder="********"
+                placeholder="Digite a senha"
                 value={senha}
                 onChangeText={setSenha}
                 secureTextEntry
                 style={styles.input}
               />
 
-              <Text style={styles.label}>Confirmar Password</Text>
+              <Text style={styles.label}>Confirmar Senha</Text>
               <TextInput
                 placeholder="********"
                 value={confirmarSenha}
@@ -139,8 +161,24 @@ export default function Principal() {
                 style={styles.input}
               />
 
-              <TouchableOpacity style={styles.button}>
-                <Text style={styles.buttonText}>Sign Up</Text>
+              <TouchableOpacity style={styles.buttonPrimary}>
+                <Text style={styles.buttonPrimaryText}>Cadastrar</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.buttonSocial}>
+                <Image
+                  source={require('../../../assets/google.png')}
+                  style={styles.iconSocial}
+                />
+                <Text style={styles.buttonSocialText}>Continue com Google</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.buttonSocial}>
+                <Image
+                  source={require('../../../assets/facebook.png')}
+                  style={styles.iconSocial}
+                />
+                <Text style={styles.buttonSocialText}>Continue com Facebook</Text>
               </TouchableOpacity>
             </>
           )}
@@ -159,22 +197,40 @@ const styles = StyleSheet.create({
     backgroundColor: '#0b0f2a',
   },
 
+  menu: {
+    position: 'absolute',
+    top: 50,
+    left: 20,
+    zIndex: 20,
+  },
+
   top: {
-    paddingTop: 80,
+    paddingTop: 100,
     paddingHorizontal: 25,
   },
 
-  logo: {
+  logoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 30,
+  },
+
+  img_logo: {
+    width: 35,
+    height: 35,
+    marginRight: 10,
+  },
+
+  logoText: {
     color: '#fff',
     fontWeight: 'bold',
-    marginBottom: 30,
+    fontSize: 16,
   },
 
   title: {
     color: '#fff',
     fontSize: 28,
     fontWeight: 'bold',
-    marginTop: -30,
   },
 
   subtitle: {
@@ -184,11 +240,10 @@ const styles = StyleSheet.create({
 
   card: {
     backgroundColor: '#f5f5f5',
-    marginTop: 5,
+    marginTop: 20,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     padding: 25,
-    height: 800,
   },
 
   tabs: {
@@ -228,32 +283,49 @@ const styles = StyleSheet.create({
   },
 
   input: {
-    color: '#a3a2a2ff',
     backgroundColor: '#fff',
     borderRadius: 10,
     paddingHorizontal: 15,
     height: 45,
     marginBottom: 10,
-    elevation: 2,
   },
 
-  button: {
-    backgroundColor: '#5A5CE6',
+  buttonPrimary: {
+    backgroundColor: '#5a5af0',
     padding: 15,
     borderRadius: 10,
     marginTop: 15,
     alignItems: 'center',
   },
 
-  buttonText: {
+  buttonPrimaryText: {
     color: '#fff',
     fontWeight: 'bold',
   },
 
-  menu: {
-    position: 'absolute',
-    left: 20,
-    top: 40,
-    zIndex: 10,
+  buttonSocial: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 10,
+    paddingVertical: 12,
+    paddingHorizontal: 15,
+    marginTop: 12,
+  },
+
+  iconSocial: {
+    width: 22,
+    height: 22,
+    marginRight: 10,
+  },
+
+  buttonSocialText: {
+    flex: 1,
+    textAlign: 'center',
+    fontSize: 14,
+    color: '#333',
+    fontWeight: '500',
   },
 });

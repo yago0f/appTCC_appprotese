@@ -2,16 +2,14 @@ import React from 'react';
 
 import { StyleSheet } from 'react-native';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import { useNavigation } from '@react-navigation/core';
 
 
-import CustomDrawer from '../components/CustomDrawer';
-// IMPORTAR AS TELAS QUE SERÃO USADAS NO APP
-import Cadastro from '../screens/Cadastro';
-import Home from '../screens/Home';
-import Principal from '../Telas/Principal';
+
+
 import Tela1 from '../Telas/Tela1';
-
+import Tela2 from '../Telas/Tela2';
+import Tela3 from '../Telas/Tela3';
+import Tela4 from '../Telas/Tela4';
 const DrawerRoutes = () => {
     
     const Drawer = createDrawerNavigator();
@@ -29,16 +27,13 @@ const DrawerRoutes = () => {
             
             }
         }}
-        drawerContent={props => <CustomDrawer />}
+  
     >
         
 
         {/* COLOCAR OS NOMES DAS TELAS DO MENU LATERAL */}
-        <Drawer.Screen 
-            name="Principal"
-            component={Principal}
-            
-        />
+  
+        
 
        <Drawer.Screen 
             name="Tela1"
@@ -51,7 +46,7 @@ const DrawerRoutes = () => {
             
         />     <Drawer.Screen 
             name="Tela3"
-            component={Home}
+            component={Tela3}
             
         />
              <Drawer.Screen 

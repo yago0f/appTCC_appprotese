@@ -28,16 +28,14 @@ export default function Principal() {
     setConfirmarSenha('');
   };
 
+  const handleLogin = () => {
+    // Aqui você pode adicionar validações de email e senha se necessário
+    navigation.navigate("Tela1");
+  };
+
   return (
     <View style={styles.wrapper}>
       <ScrollView style={styles.container}>
-
-        <TouchableOpacity
-          style={styles.menu}
-          onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
-        >
-          <MaterialIcons name="menu" size={28} color="white" />
-        </TouchableOpacity>
 
         <View style={styles.top}>
           <View style={styles.logoRow}>
@@ -95,10 +93,13 @@ export default function Principal() {
                 style={styles.input}
               />
 
-              <TouchableOpacity style={styles.buttonPrimary}>
+              <TouchableOpacity 
+                style={styles.buttonPrimary}
+                onPress={handleLogin}
+              >
                 <Text style={styles.buttonPrimaryText}>Entrar</Text>
               </TouchableOpacity>
-
+                
               <TouchableOpacity style={styles.buttonSocial}>
                 <Image
                   source={require('../../../assets/google.png')}

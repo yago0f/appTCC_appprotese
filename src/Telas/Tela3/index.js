@@ -9,20 +9,210 @@ import {
   Alert,
   SafeAreaView,
   TextInput,
+  Linking,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
+// Paletas de cores para cada tema
+const TEMAS = {
+  escuro: {
+    fundo: '#9AA8BE',
+    fundoTela: '#9AA8BE',
+    cardPrincipal: '#1E2F6D',
+    cardSecundario: '#2E3F80',
+    idBox: '#3147A5',
+    destaque: '#7C8CFF',
+    textoPrincipal: '#fff',
+    textoSecundario: '#AFC3FF',
+    perigo: '#ff0000ff',
+    sucesso: '#4CAF50',
+  },
+  claro: {
+    fundo: '#F2F4F8',
+    fundoTela: '#F2F4F8',
+    cardPrincipal: '#FFFFFF',
+    cardSecundario: '#FFFFFF',
+    idBox: '#E4E9FF',
+    destaque: '#5B6FE3',
+    textoPrincipal: '#1B2240',
+    textoSecundario: '#5B6378',
+    perigo: '#D32F2F',
+    sucesso: '#2E7D32',
+  },
+};
+
+// Idiomas disponíveis e seus textos traduzidos
+const TRADUCOES = {
+  pt: {
+    configuracoes: 'Configurações',
+    editarNome: 'Editar Nome ',
+    editarEmail: 'Editar Email',
+    alterarFoto: 'Alterar foto',
+    conta: 'Conta',
+    aparencia: 'Aparência',
+    idioma: 'Idioma',
+    faq: 'Dúvidas frequentes(FAQ)',
+    sobreNos: 'Sobre nós',
+    protese: 'Protese',
+    idUsuario: 'ID do usuário: #L345678',
+    contaTitulo: 'Conta',
+    editarNomeItem: 'Editar nome',
+    editarEmailItem: 'Editar email',
+    alterarFotoPerfil: 'Alterar foto de Perfil',
+    alterarSenha: 'Alterar senha',
+    editarPerfil: 'Editar Perfil',
+    excluirPerfil: 'Excluir Perfil',
+    tema: 'Tema',
+    claroOpcao: 'Claro',
+    escuroOpcao: 'Escuro',
+    sistemaOpcao: 'Sistema',
+    portugues: 'Português (Brasil)',
+    ingles: 'English (US)',
+    espanhol: 'Español',
+    faqTitulo: 'Dúvidas Frequentes',
+    faqPergunta1: 'Como faço para cadastrar uma prótese?',
+    faqResposta1: 'Acesse o menu "Prótese" e clique em "Adicionar nova prótese".',
+    faqPergunta2: 'Como alterar minha senha?',
+    faqResposta2: 'Vá em "Conta" e selecione "Alterar senha".',
+    faqPergunta3: 'O app é gratuito?',
+    faqResposta3: 'Sim, o aplicativo é totalmente gratuito.',
+    sobreTitulo: 'Sobre Nós',
+    sobreApp: 'App de Próteses',
+    sobreVersao: 'Versão 1.0.0',
+    sobreDesc: 'Desenvolvido para facilitar o gerenciamento de próteses.',
+    sobreDireitos: '© 2024 Todos os direitos reservados.',
+    visitarSite: 'Visitar nosso site',
+    proteseTitulo: 'Prótese',
+    protese1: 'Prótese 1 - Braço',
+    protese2: 'Prótese 2 - Perna',
+    statusAtivo: 'Status: Ativo',
+    statusInativo: 'Status: Inativo',
+    adicionarProtese: 'Adicionar Prótese',
+  },
+  en: {
+    configuracoes: 'Settings',
+    editarNome: 'Edit Name ',
+    editarEmail: 'Edit Email',
+    alterarFoto: 'Change photo',
+    conta: 'Account',
+    aparencia: 'Appearance',
+    idioma: 'Language',
+    faq: 'FAQ',
+    sobreNos: 'About us',
+    protese: 'Prosthesis',
+    idUsuario: 'User ID: #L345678',
+    contaTitulo: 'Account',
+    editarNomeItem: 'Edit name',
+    editarEmailItem: 'Edit email',
+    alterarFotoPerfil: 'Change profile photo',
+    alterarSenha: 'Change password',
+    editarPerfil: 'Edit Profile',
+    excluirPerfil: 'Delete Profile',
+    tema: 'Theme',
+    claroOpcao: 'Light',
+    escuroOpcao: 'Dark',
+    sistemaOpcao: 'System',
+    portugues: 'Português (Brasil)',
+    ingles: 'English (US)',
+    espanhol: 'Español',
+    faqTitulo: 'Frequently Asked Questions',
+    faqPergunta1: 'How do I register a prosthesis?',
+    faqResposta1: 'Go to the "Prosthesis" menu and tap "Add new prosthesis".',
+    faqPergunta2: 'How do I change my password?',
+    faqResposta2: 'Go to "Account" and select "Change password".',
+    faqPergunta3: 'Is the app free?',
+    faqResposta3: 'Yes, the app is completely free.',
+    sobreTitulo: 'About Us',
+    sobreApp: 'Prosthesis App',
+    sobreVersao: 'Version 1.0.0',
+    sobreDesc: 'Built to make prosthesis management easier.',
+    sobreDireitos: '© 2024 All rights reserved.',
+    visitarSite: 'Visit our website',
+    proteseTitulo: 'Prosthesis',
+    protese1: 'Prosthesis 1 - Arm',
+    protese2: 'Prosthesis 2 - Leg',
+    statusAtivo: 'Status: Active',
+    statusInativo: 'Status: Inactive',
+    adicionarProtese: 'Add Prosthesis',
+  },
+  es: {
+    configuracoes: 'Configuración',
+    editarNome: 'Editar Nombre ',
+    editarEmail: 'Editar Correo',
+    alterarFoto: 'Cambiar foto',
+    conta: 'Cuenta',
+    aparencia: 'Apariencia',
+    idioma: 'Idioma',
+    faq: 'Preguntas frecuentes (FAQ)',
+    sobreNos: 'Sobre nosotros',
+    protese: 'Prótesis',
+    idUsuario: 'ID de usuario: #L345678',
+    contaTitulo: 'Cuenta',
+    editarNomeItem: 'Editar nombre',
+    editarEmailItem: 'Editar correo',
+    alterarFotoPerfil: 'Cambiar foto de perfil',
+    alterarSenha: 'Cambiar contraseña',
+    editarPerfil: 'Editar Perfil',
+    excluirPerfil: 'Eliminar Perfil',
+    tema: 'Tema',
+    claroOpcao: 'Claro',
+    escuroOpcao: 'Oscuro',
+    sistemaOpcao: 'Sistema',
+    portugues: 'Português (Brasil)',
+    ingles: 'English (US)',
+    espanhol: 'Español',
+    faqTitulo: 'Preguntas Frecuentes',
+    faqPergunta1: '¿Cómo registro una prótesis?',
+    faqResposta1: 'Ve al menú "Prótesis" y toca "Agregar nueva prótesis".',
+    faqPergunta2: '¿Cómo cambio mi contraseña?',
+    faqResposta2: 'Ve a "Cuenta" y selecciona "Cambiar contraseña".',
+    faqPergunta3: '¿La aplicación es gratuita?',
+    faqResposta3: 'Sí, la aplicación es completamente gratuita.',
+    sobreTitulo: 'Sobre Nosotros',
+    sobreApp: 'App de Prótesis',
+    sobreVersao: 'Versión 1.0.0',
+    sobreDesc: 'Desarrollado para facilitar la gestión de prótesis.',
+    sobreDireitos: '© 2024 Todos los derechos reservados.',
+    visitarSite: 'Visitar nuestro sitio web',
+    proteseTitulo: 'Prótesis',
+    protese1: 'Prótesis 1 - Brazo',
+    protese2: 'Prótesis 2 - Pierna',
+    statusAtivo: 'Estado: Activo',
+    statusInativo: 'Estado: Inactivo',
+    adicionarProtese: 'Agregar Prótesis',
+  },
+};
+
 export default function Configuracoes({ navigation }) {
   const [telaAtual, setTelaAtual] = useState('configuracoes');
+  const [temaSelecionado, setTemaSelecionado] = useState('escuro');
+  const [idiomaSelecionado, setIdiomaSelecionado] = useState('pt');
 
-  // Função para navegar entre telas
+  const temaAtivo = temaSelecionado === 'claro' ? 'claro' : 'escuro';
+  const cores = TEMAS[temaAtivo];
+  const styles = criarStyles(cores);
+  const t = TRADUCOES[idiomaSelecionado];
+
   const navegarPara = (tela) => {
     setTelaAtual(tela);
   };
 
-  // Função para voltar
   const voltar = () => {
     setTelaAtual('configuracoes');
+  };
+
+  const abrirSite = async () => {
+    const url = 'https://projetodotccteste.vercel.app/duvidas.html';
+    try {
+      const supported = await Linking.canOpenURL(url);
+      if (supported) {
+        await Linking.openURL(url);
+      } else {
+        Alert.alert('Erro', 'Não foi possível abrir o link');
+      }
+    } catch (error) {
+      Alert.alert('Erro', 'Ocorreu um erro ao tentar abrir o site');
+    }
   };
 
   // Tela de Configurações Principal
@@ -30,37 +220,37 @@ export default function Configuracoes({ navigation }) {
     const opcoes = [
       {
         id: 1,
-        nome: 'Conta',
+        nome: t.conta,
         icon: 'person',
         acao: () => navegarPara('conta'),
       },
       {
         id: 2,
-        nome: 'Aparência',
+        nome: t.aparencia,
         icon: 'palette',
         acao: () => navegarPara('aparencia'),
       },
       {
         id: 3,
-        nome: 'Idioma',
+        nome: t.idioma,
         icon: 'language',
         acao: () => navegarPara('idioma'),
       },
       {
         id: 4,
-        nome: 'Dúvidas frequentes(FAQ)',
+        nome: t.faq,
         icon: 'help',
         acao: () => navegarPara('faq'),
       },
       {
         id: 5,
-        nome: 'Sobre nós',
+        nome: t.sobreNos,
         icon: 'info',
         acao: () => navegarPara('sobre'),
       },
       {
         id: 6,
-        nome: 'Protese',
+        nome: t.protese,
         icon: 'settings',
         acao: () => navegarPara('protese'),
       },
@@ -68,20 +258,20 @@ export default function Configuracoes({ navigation }) {
 
     return (
       <ScrollView style={styles.container}>
-        <Text style={styles.title}>Configurações</Text>
+        <Text style={styles.title}>{t.configuracoes}</Text>
 
         <View style={styles.profileCard}>
           <Image
-            source={{ uri: 'https://i.pravatar.cc/150' }}
+            source={require('../../../assets/louisss.jpeg')}
             style={styles.avatar}
           />
           <View>
-            <Text style={styles.name}>Editar Nome </Text>
-            <Text style={styles.email}>Editar Email</Text>
-            <Text style={styles.foto}>Alterar foto</Text>
-            <Text style={styles.email}>Editar Email</Text>
+            <Text style={styles.name}>{t.editarNome}</Text>
+            <Text style={styles.email}>{t.editarEmail}</Text>
+            <Text style={styles.foto}>{t.alterarFoto}</Text>
+            <Text style={styles.email}>{t.editarEmail}</Text>
             <View style={styles.idBox}>
-              <Text style={styles.idText}>ID do usuário: #L345678</Text>
+              <Text style={styles.idText}>{t.idUsuario}</Text>
             </View>
           </View>
         </View>
@@ -92,7 +282,7 @@ export default function Configuracoes({ navigation }) {
             style={styles.button}
             onPress={item.acao}
           >
-            <Icon name={item.icon} size={22} color="#7C8CFF" />
+            <Icon name={item.icon} size={22} color={cores.destaque} />
             <Text style={styles.buttonText}>{item.nome}</Text>
           </TouchableOpacity>
         ))}
@@ -105,44 +295,44 @@ export default function Configuracoes({ navigation }) {
     <SafeAreaView style={styles.telaContainer}>
       <View style={styles.header}>
         <TouchableOpacity onPress={voltar} style={styles.backButton}>
-          <Icon name="arrow-back" size={24} color="#fff" />
+          <Icon name="arrow-back" size={24} color={cores.textoPrincipal} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Conta</Text>
+        <Text style={styles.headerTitle}>{t.contaTitulo}</Text>
         <View style={{ width: 40 }} />
       </View>
       <View style={styles.telaContent}>
         <View style={styles.profileCard}>
           <Image
-             source={require('../../../assets/louisss.jpeg')}
+            source={require('../../../assets/louisss.jpeg')}
             style={styles.avatarGrande}
           />
           <Text style={styles.name}>Luiz Augusto</Text>
           <Text style={styles.email}>louisguto@gmail.com</Text>
           <View style={styles.idBox}>
-            <Text style={styles.idText}>ID do usuário: #L345678</Text>
+            <Text style={styles.idText}>{t.idUsuario}</Text>
           </View>
         </View>
         <View style={styles.infoItem}>
-          <Icon name="phone" size={24} color="#7C8CFF" />
-          <Text style={styles.infoText}>Editar nome</Text>
+          <Icon name="phone" size={24} color={cores.destaque} />
+          <Text style={styles.infoText}>{t.editarNomeItem}</Text>
         </View>
         <View style={styles.infoItem}>
-          <Icon name="calendar-today" size={24} color="#7C8CFF" />
-          <Text style={styles.infoText}>Editar email</Text>
+          <Icon name="calendar-today" size={24} color={cores.destaque} />
+          <Text style={styles.infoText}>{t.editarEmailItem}</Text>
         </View>
-         <View style={styles.infoItem}>
-          <Icon name="calendar-today" size={24} color="#7C8CFF" />
-          <Text style={styles.infoText}>Alterar foto de Perfil</Text>
+        <View style={styles.infoItem}>
+          <Icon name="calendar-today" size={24} color={cores.destaque} />
+          <Text style={styles.infoText}>{t.alterarFotoPerfil}</Text>
         </View>
-         <View style={styles.infoItem}>
-          <Icon name="calendar-today" size={24} color="#7C8CFF" />
-          <Text style={styles.infoText}>Alterar senha</Text>
+        <View style={styles.infoItem}>
+          <Icon name="calendar-today" size={24} color={cores.destaque} />
+          <Text style={styles.infoText}>{t.alterarSenha}</Text>
         </View>
         <TouchableOpacity style={styles.buttonEditar}>
-          <Text style={styles.buttonEditarText}>Editar Perfil</Text>
+          <Text style={styles.buttonEditarText}>{t.editarPerfil}</Text>
         </TouchableOpacity>
-          <TouchableOpacity style={styles.buttonExcluir}>
-          <Text style={styles.buttonEditarText}>Excluir Perfil</Text>
+        <TouchableOpacity style={styles.buttonExcluir}>
+          <Text style={styles.buttonEditarText}>{t.excluirPerfil}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -153,25 +343,60 @@ export default function Configuracoes({ navigation }) {
     <SafeAreaView style={styles.telaContainer}>
       <View style={styles.header}>
         <TouchableOpacity onPress={voltar} style={styles.backButton}>
-          <Icon name="arrow-back" size={24} color="#fff" />
+          <Icon name="arrow-back" size={24} color={cores.textoPrincipal} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Aparência</Text>
+        <Text style={styles.headerTitle}>{t.aparencia}</Text>
         <View style={{ width: 40 }} />
       </View>
       <View style={styles.telaContent}>
-        <Text style={styles.telaSubtitulo}>Tema</Text>
-        <TouchableOpacity style={styles.opcaoItem}>
-          <Icon name="brightness-4" size={24} color="#7C8CFF" />
-          <Text style={styles.opcaoText}>Claro</Text>
-          <Icon name="check-circle" size={24} color="#4CAF50" style={styles.checkIcon} />
+        <Text style={styles.telaSubtitulo}>{t.tema}</Text>
+
+        <TouchableOpacity
+          style={styles.opcaoItem}
+          onPress={() => setTemaSelecionado('claro')}
+        >
+          <Icon name="brightness-4" size={24} color={cores.destaque} />
+          <Text style={styles.opcaoText}>{t.claroOpcao}</Text>
+          {temaSelecionado === 'claro' && (
+            <Icon
+              name="check-circle"
+              size={24}
+              color={cores.sucesso}
+              style={styles.checkIcon}
+            />
+          )}
         </TouchableOpacity>
-        <TouchableOpacity style={styles.opcaoItem}>
-          <Icon name="brightness-2" size={24} color="#7C8CFF" />
-          <Text style={styles.opcaoText}>Escuro</Text>
+
+        <TouchableOpacity
+          style={styles.opcaoItem}
+          onPress={() => setTemaSelecionado('escuro')}
+        >
+          <Icon name="brightness-2" size={24} color={cores.destaque} />
+          <Text style={styles.opcaoText}>{t.escuroOpcao}</Text>
+          {temaSelecionado === 'escuro' && (
+            <Icon
+              name="check-circle"
+              size={24}
+              color={cores.sucesso}
+              style={styles.checkIcon}
+            />
+          )}
         </TouchableOpacity>
-        <TouchableOpacity style={styles.opcaoItem}>
-          <Icon name="brightness-auto" size={24} color="#7C8CFF" />
-          <Text style={styles.opcaoText}>Sistema</Text>
+
+        <TouchableOpacity
+          style={styles.opcaoItem}
+          onPress={() => setTemaSelecionado('sistema')}
+        >
+          <Icon name="brightness-auto" size={24} color={cores.destaque} />
+          <Text style={styles.opcaoText}>{t.sistemaOpcao}</Text>
+          {temaSelecionado === 'sistema' && (
+            <Icon
+              name="check-circle"
+              size={24}
+              color={cores.sucesso}
+              style={styles.checkIcon}
+            />
+          )}
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -182,21 +407,55 @@ export default function Configuracoes({ navigation }) {
     <SafeAreaView style={styles.telaContainer}>
       <View style={styles.header}>
         <TouchableOpacity onPress={voltar} style={styles.backButton}>
-          <Icon name="arrow-back" size={24} color="#fff" />
+          <Icon name="arrow-back" size={24} color={cores.textoPrincipal} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Idioma</Text>
+        <Text style={styles.headerTitle}>{t.idioma}</Text>
         <View style={{ width: 40 }} />
       </View>
       <View style={styles.telaContent}>
-        <TouchableOpacity style={styles.opcaoItem}>
-          <Text style={styles.opcaoText}>Português (Brasil)</Text>
-          <Icon name="check-circle" size={24} color="#4CAF50" style={styles.checkIcon} />
+        <TouchableOpacity
+          style={styles.opcaoItem}
+          onPress={() => setIdiomaSelecionado('pt')}
+        >
+          <Text style={styles.opcaoText}>{t.portugues}</Text>
+          {idiomaSelecionado === 'pt' && (
+            <Icon
+              name="check-circle"
+              size={24}
+              color={cores.sucesso}
+              style={styles.checkIcon}
+            />
+          )}
         </TouchableOpacity>
-        <TouchableOpacity style={styles.opcaoItem}>
-          <Text style={styles.opcaoText}>English (US)</Text>
+
+        <TouchableOpacity
+          style={styles.opcaoItem}
+          onPress={() => setIdiomaSelecionado('en')}
+        >
+          <Text style={styles.opcaoText}>{t.ingles}</Text>
+          {idiomaSelecionado === 'en' && (
+            <Icon
+              name="check-circle"
+              size={24}
+              color={cores.sucesso}
+              style={styles.checkIcon}
+            />
+          )}
         </TouchableOpacity>
-        <TouchableOpacity style={styles.opcaoItem}>
-          <Text style={styles.opcaoText}>Español</Text>
+
+        <TouchableOpacity
+          style={styles.opcaoItem}
+          onPress={() => setIdiomaSelecionado('es')}
+        >
+          <Text style={styles.opcaoText}>{t.espanhol}</Text>
+          {idiomaSelecionado === 'es' && (
+            <Icon
+              name="check-circle"
+              size={24}
+              color={cores.sucesso}
+              style={styles.checkIcon}
+            />
+          )}
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -207,51 +466,60 @@ export default function Configuracoes({ navigation }) {
     <SafeAreaView style={styles.telaContainer}>
       <View style={styles.header}>
         <TouchableOpacity onPress={voltar} style={styles.backButton}>
-          <Icon name="arrow-back" size={24} color="#fff" />
+          <Icon name="arrow-back" size={24} color={cores.textoPrincipal} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Dúvidas Frequentes</Text>
+        <Text style={styles.headerTitle}>{t.faqTitulo}</Text>
         <View style={{ width: 40 }} />
       </View>
       <ScrollView style={styles.telaContent}>
         <View style={styles.faqItem}>
-          <Text style={styles.faqPergunta}>Como faço para cadastrar uma prótese?</Text>
-          <Text style={styles.faqResposta}>Acesse o menu "Prótese" e clique em "Adicionar nova prótese".</Text>
+          <Text style={styles.faqPergunta}>{t.faqPergunta1}</Text>
+          <Text style={styles.faqResposta}>{t.faqResposta1}</Text>
         </View>
         <View style={styles.faqItem}>
-          <Text style={styles.faqPergunta}>Como alterar minha senha?</Text>
-          <Text style={styles.faqResposta}>Vá em "Conta" e selecione "Alterar senha".</Text>
+          <Text style={styles.faqPergunta}>{t.faqPergunta2}</Text>
+          <Text style={styles.faqResposta}>{t.faqResposta2}</Text>
         </View>
         <View style={styles.faqItem}>
-          <Text style={styles.faqPergunta}>O app é gratuito?</Text>
-          <Text style={styles.faqResposta}>Sim, o aplicativo é totalmente gratuito.</Text>
+          <Text style={styles.faqPergunta}>{t.faqPergunta3}</Text>
+          <Text style={styles.faqResposta}>{t.faqResposta3}</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
   );
 
-  // Tela de Sobre Nós
+  // Tela de Sobre Nós (COM LINK)
   const TelaSobre = () => (
     <SafeAreaView style={styles.telaContainer}>
       <View style={styles.header}>
         <TouchableOpacity onPress={voltar} style={styles.backButton}>
-          <Icon name="arrow-back" size={24} color="#fff" />
+          <Icon name="arrow-back" size={24} color={cores.textoPrincipal} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Sobre Nós</Text>
+        <Text style={styles.headerTitle}>{t.sobreTitulo}</Text>
         <View style={{ width: 40 }} />
       </View>
       <View style={styles.telaContent}>
         <View style={styles.sobreContainer}>
-          <Icon name="info" size={60} color="#7C8CFF" />
-          <Text style={styles.sobreTitulo}>App de Próteses</Text>
+          <Icon name="info" size={60} color={cores.destaque} />
+          <Text style={styles.sobreTitulo}>{t.sobreApp}</Text>
           <Text style={styles.sobreTexto}>
-            Versão 1.0.0
+            {t.sobreVersao}
           </Text>
           <Text style={styles.sobreTexto}>
-            Desenvolvido para facilitar o gerenciamento de próteses.
+            {t.sobreDesc}
           </Text>
           <Text style={styles.sobreTexto}>
-            © 2024 Todos os direitos reservados.
+            {t.sobreDireitos}
           </Text>
+          
+          {/* Botão para visitar o site */}
+          <TouchableOpacity 
+            style={styles.buttonSite}
+            onPress={abrirSite}
+          >
+            <Icon name="open-in-browser" size={24} color="#fff" />
+            <Text style={styles.buttonSiteText}>{t.visitarSite}</Text>
+          </TouchableOpacity>
         </View>
       </View>
     </SafeAreaView>
@@ -262,31 +530,30 @@ export default function Configuracoes({ navigation }) {
     <SafeAreaView style={styles.telaContainer}>
       <View style={styles.header}>
         <TouchableOpacity onPress={voltar} style={styles.backButton}>
-          <Icon name="arrow-back" size={24} color="#fff" />
+          <Icon name="arrow-back" size={24} color={cores.textoPrincipal} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Prótese</Text>
+        <Text style={styles.headerTitle}>{t.proteseTitulo}</Text>
         <View style={{ width: 40 }} />
       </View>
       <View style={styles.telaContent}>
         <TouchableOpacity style={styles.proteseCard}>
-          <Icon name="settings" size={30} color="#7C8CFF" />
-          <Text style={styles.proteseNome}>Prótese 1 - Braço</Text>
-          <Text style={styles.proteseStatus}>Status: Ativo</Text>
+          <Icon name="settings" size={30} color={cores.destaque} />
+          <Text style={styles.proteseNome}>{t.protese1}</Text>
+          <Text style={styles.proteseStatus}>{t.statusAtivo}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.proteseCard}>
-          <Icon name="settings" size={30} color="#7C8CFF" />
-          <Text style={styles.proteseNome}>Prótese 2 - Perna</Text>
-          <Text style={styles.proteseStatus}>Status: Inativo</Text>
+          <Icon name="settings" size={30} color={cores.destaque} />
+          <Text style={styles.proteseNome}>{t.protese2}</Text>
+          <Text style={styles.proteseStatus}>{t.statusInativo}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.buttonAdicionar}>
           <Icon name="add" size={24} color="#fff" />
-          <Text style={styles.buttonAdicionarText}>Adicionar Prótese</Text>
+          <Text style={styles.buttonAdicionarText}>{t.adicionarProtese}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
 
-  // Renderização condicional
   const renderizarTela = () => {
     switch (telaAtual) {
       case 'configuracoes':
@@ -311,219 +578,237 @@ export default function Configuracoes({ navigation }) {
   return renderizarTela();
 }
 
-const styles = StyleSheet.create({
-  // Estilos da tela principal
-  container: {
-    flex: 1,
-    backgroundColor: '#9AA8BE',
-    padding: 15,
-  },
-  title: {
-    color: '#fff',
-    fontSize: 18,
-    marginBottom: 10,
-  },
-  profileCard: {
-    backgroundColor: '#1E2F6D',
-    borderRadius: 15,
-    padding: 15,
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 15,
-  },
-  avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    marginRight: 10,
-  },
-  name: {
-    color: '#fff',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-  email: {
-    color: '#AFC3FF',
-    fontSize: 12,
-  },
-  foto: {
-     color: '#fff',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-  idBox: {
-    backgroundColor: '#3147A5',
-    padding: 5,
-    borderRadius: 8,
-    marginTop: 5,
-  },
-  idText: {
-    color: '#fff',
-    fontSize: 11,
-  },
-  button: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#2E3F80',
-    padding: 15,
-    borderRadius: 12,
-    marginBottom: 10,
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 15,
-    marginLeft: 10,
-  },
+const criarStyles = (cores) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: cores.fundo,
+      padding: 15,
+    },
+    title: {
+      color: cores.textoPrincipal,
+      fontSize: 18,
+      marginBottom: 10,
+    },
+    profileCard: {
+      backgroundColor: cores.cardPrincipal,
+      borderRadius: 15,
+      padding: 15,
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 15,
+    },
+    avatar: {
+      width: 60,
+      height: 60,
+      borderRadius: 30,
+      marginRight: 10,
+    },
+    name: {
+      color: cores.textoPrincipal,
+      fontWeight: 'bold',
+      fontSize: 16,
+    },
+    email: {
+      color: cores.textoSecundario,
+      fontSize: 12,
+    },
+    foto: {
+      color: cores.textoPrincipal,
+      fontWeight: 'bold',
+      fontSize: 16,
+    },
+    idBox: {
+      backgroundColor: cores.idBox,
+      padding: 5,
+      borderRadius: 8,
+      marginTop: 5,
+    },
+    idText: {
+      color: cores.textoPrincipal,
+      fontSize: 11,
+    },
+    button: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: cores.cardSecundario,
+      padding: 15,
+      borderRadius: 12,
+      marginBottom: 10,
+    },
+    buttonText: {
+      color: cores.textoPrincipal,
+      fontSize: 15,
+      marginLeft: 10,
+    },
 
-  // Estilos das telas secundárias
-  telaContainer: {
-    flex: 1,
-    backgroundColor: '#9AA8BE',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 15,
-    backgroundColor: '#1E2F6D',
-  },
-  backButton: {
-    padding: 5,
-  },
-  headerTitle: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  telaContent: {
-    flex: 1,
-    padding: 15,
-  },
-  avatarGrande: {
-    width: 50,
-    height: 50,
-    borderRadius: 50,
-    marginBottom: 10,
-  },
-  infoItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#2E3F80',
-    padding: 15,
-    borderRadius: 12,
-    marginBottom: 10,
-  },
-  infoText: {
-    color: '#fff',
-    fontSize: 15,
-    marginLeft: 10,
-  },
-  buttonEditar: {
-    backgroundColor: '#7C8CFF',
-    padding: 15,
-    borderRadius: 12,
-    alignItems: 'center',
-    marginTop: 10,
-  },
-  buttonExcluir: {
-    backgroundColor: '#ff0000ff',
-    padding: 15,
-    borderRadius: 12,
-    alignItems: 'center',
-    marginTop: 10,
-  },
-  buttonEditarText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  telaSubtitulo: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginBottom: 15,
-  },
-  opcaoItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#2E3F80',
-    padding: 15,
-    borderRadius: 12,
-    marginBottom: 10,
-  },
-  opcaoText: {
-    color: '#fff',
-    fontSize: 15,
-    marginLeft: 10,
-    flex: 1,
-  },
-  checkIcon: {
-    marginLeft: 'auto',
-  },
-  faqItem: {
-    backgroundColor: '#2E3F80',
-    padding: 15,
-    borderRadius: 12,
-    marginBottom: 10,
-  },
-  faqPergunta: {
-    color: '#fff',
-    fontSize: 15,
-    fontWeight: 'bold',
-    marginBottom: 5,
-  },
-  faqResposta: {
-    color: '#AFC3FF',
-    fontSize: 14,
-  },
-  sobreContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-  },
-  sobreTitulo: {
-    color: '#fff',
-    fontSize: 22,
-    fontWeight: 'bold',
-    marginTop: 15,
-  },
-  sobreTexto: {
-    color: '#AFC3FF',
-    fontSize: 14,
-    textAlign: 'center',
-    marginTop: 5,
-  },
-  proteseCard: {
-    backgroundColor: '#2E3F80',
-    padding: 15,
-    borderRadius: 12,
-    marginBottom: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  proteseNome: {
-    color: '#fff',
-    fontSize: 15,
-    marginLeft: 10,
-    flex: 1,
-  },
-  proteseStatus: {
-    color: '#AFC3FF',
-    fontSize: 12,
-  },
-  buttonAdicionar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#7C8CFF',
-    padding: 15,
-    borderRadius: 12,
-    marginTop: 10,
-  },
-  buttonAdicionarText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginLeft: 10,
-  },
-});
+    // Estilos das telas secundárias
+    telaContainer: {
+      flex: 1,
+      backgroundColor: cores.fundoTela,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      padding: 15,
+      backgroundColor: cores.cardPrincipal,
+    },
+    backButton: {
+      padding: 5,
+    },
+    headerTitle: {
+      color: cores.textoPrincipal,
+      fontSize: 18,
+      fontWeight: 'bold',
+    },
+    telaContent: {
+      flex: 1,
+      padding: 15,
+    },
+    avatarGrande: {
+      width: 50,
+      height: 50,
+      borderRadius: 50,
+      marginBottom: 10,
+    },
+    infoItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: cores.cardSecundario,
+      padding: 15,
+      borderRadius: 12,
+      marginBottom: 10,
+    },
+    infoText: {
+      color: cores.textoPrincipal,
+      fontSize: 15,
+      marginLeft: 10,
+    },
+    buttonEditar: {
+      backgroundColor: cores.destaque,
+      padding: 15,
+      borderRadius: 12,
+      alignItems: 'center',
+      marginTop: 10,
+    },
+    buttonExcluir: {
+      backgroundColor: cores.perigo,
+      padding: 15,
+      borderRadius: 12,
+      alignItems: 'center',
+      marginTop: 10,
+    },
+    buttonEditarText: {
+      color: '#fff',
+      fontSize: 16,
+      fontWeight: 'bold',
+    },
+    telaSubtitulo: {
+      color: cores.textoPrincipal,
+      fontSize: 16,
+      fontWeight: 'bold',
+      marginBottom: 15,
+    },
+    opcaoItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: cores.cardSecundario,
+      padding: 15,
+      borderRadius: 12,
+      marginBottom: 10,
+    },
+    opcaoText: {
+      color: cores.textoPrincipal,
+      fontSize: 15,
+      marginLeft: 10,
+      flex: 1,
+    },
+    checkIcon: {
+      marginLeft: 'auto',
+    },
+    faqItem: {
+      backgroundColor: cores.cardSecundario,
+      padding: 15,
+      borderRadius: 12,
+      marginBottom: 10,
+    },
+    faqPergunta: {
+      color: cores.textoPrincipal,
+      fontSize: 15,
+      fontWeight: 'bold',
+      marginBottom: 5,
+    },
+    faqResposta: {
+      color: cores.textoSecundario,
+      fontSize: 14,
+    },
+    sobreContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      paddingVertical: 20,
+    },
+    sobreTitulo: {
+      color: cores.textoPrincipal,
+      fontSize: 22,
+      fontWeight: 'bold',
+      marginTop: 15,
+    },
+    sobreTexto: {
+      color: cores.textoSecundario,
+      fontSize: 14,
+      textAlign: 'center',
+      marginTop: 5,
+    },
+    buttonSite: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: cores.destaque,
+      padding: 15,
+      borderRadius: 12,
+      marginTop: 30,
+      width: '80%',
+      alignSelf: 'center',
+    },
+    buttonSiteText: {
+      color: '#fff',
+      fontSize: 16,
+      fontWeight: 'bold',
+      marginLeft: 10,
+    },
+    proteseCard: {
+      backgroundColor: cores.cardSecundario,
+      padding: 15,
+      borderRadius: 12,
+      marginBottom: 10,
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    proteseNome: {
+      color: cores.textoPrincipal,
+      fontSize: 15,
+      marginLeft: 10,
+      flex: 1,
+    },
+    proteseStatus: {
+      color: cores.textoSecundario,
+      fontSize: 12,
+    },
+    buttonAdicionar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: cores.destaque,
+      padding: 15,
+      borderRadius: 12,
+      marginTop: 10,
+    },
+    buttonAdicionarText: {
+      color: '#fff',
+      fontSize: 16,
+      fontWeight: 'bold',
+      marginLeft: 10,
+    },
+  });

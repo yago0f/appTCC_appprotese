@@ -8,12 +8,13 @@ import {
   Image,
   ScrollView
 } from 'react-native';
-import { MaterialIcons } from '@expo/vector-icons';
-import { useNavigation, DrawerActions } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
+
 
 export default function Principal() {
   const navigation = useNavigation();
 
+  const [cpf, setCpf] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [nome, setNome] = useState('');
@@ -29,14 +30,58 @@ export default function Principal() {
   };
 
   const handleLogin = () => {
-    // Aqui você pode adicionar validações de email e senha se necessário
-    navigation.navigate("Tela1");
+    navigation.replace("Home", {
+      screen: "Tela1"
+    });
+  };
+
+  const handleCadastro = async () => {
+  
+    if (cpf === "" || email === "" || nome === "" || senha === "" || confirmarSenha === "") {
+      alert("Erro ao Salvar", "Preencha os Campos Obrigatórios!");
+      return;
+    }
+
+   
+    if (senha !== confirmarSenha) {
+      alert("Erro", "As senhas não coincidem!");
+      return;
+    }
+
+    try {
+      const obj = {
+        cpf: cpf,
+        email: email,
+        nome: nome,
+        senha: senha,
+      };
+
+      const res = await api.post('PAM/TCC/salvar.php', obj);
+
+      if (res.data.sucesso === false) {
+        alert("Erro ao Salvar", res.data.mensagem);
+        return;
+      }
+
+      alert("Sucesso", "Cadastro realizado com sucesso!");
+      
+      // Limpar campos após cadastro
+      setCpf('');
+      setEmail('');
+      setNome('');
+      setSenha('');
+      setConfirmarSenha('');
+      
+      console.log("Dados do cadastro:", obj);
+      
+    } catch (error) {
+      alert("Ops", "Alguma coisa deu errado, tente novamente.");
+    }
   };
 
   return (
     <View style={styles.wrapper}>
       <ScrollView style={styles.container}>
-
         <View style={styles.top}>
           <View style={styles.logoRow}>
             <Image
@@ -53,7 +98,6 @@ export default function Principal() {
         </View>
 
         <View style={styles.card}>
-
           <View style={styles.tabs}>
             <TouchableOpacity
               style={abaAtiva === 'login' ? styles.tabActive : styles.tab}
@@ -86,7 +130,7 @@ export default function Principal() {
 
               <Text style={styles.label}>Senha</Text>
               <TextInput
-                placeholder="digite a senha"
+                placeholder="Digite a senha"
                 value={senha}
                 onChangeText={setSenha}
                 secureTextEntry
@@ -123,8 +167,9 @@ export default function Principal() {
               <Text style={styles.label}>CPF</Text>
               <TextInput
                 placeholder="Digite seu CPF"
-                value={nome}
-                onChangeText={setNome}
+                value={cpf}
+                onChangeText={setCpf}
+                keyboardType="numeric"
                 style={styles.input}
               />
 
@@ -133,6 +178,8 @@ export default function Principal() {
                 placeholder="Digite seu email"
                 value={email}
                 onChangeText={setEmail}
+                keyboardType="email-address"
+                autoCapitalize="none"
                 style={styles.input}
               />
 
@@ -155,35 +202,21 @@ export default function Principal() {
 
               <Text style={styles.label}>Confirmar Senha</Text>
               <TextInput
-                placeholder="********"
+                placeholder="Confirme sua senha"
                 value={confirmarSenha}
                 onChangeText={setConfirmarSenha}
                 secureTextEntry
                 style={styles.input}
               />
 
-              <TouchableOpacity style={styles.buttonPrimary}>
+              <TouchableOpacity 
+                style={styles.buttonPrimary}
+                onPress={handleCadastro}
+              >
                 <Text style={styles.buttonPrimaryText}>Cadastrar</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity style={styles.buttonSocial}>
-                <Image
-                  source={require('../../../assets/google.png')}
-                  style={styles.iconSocial}
-                />
-                <Text style={styles.buttonSocialText}>Continue com Google</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity style={styles.buttonSocial}>
-                <Image
-                  source={require('../../../assets/facebook.png')}
-                  style={styles.iconSocial}
-                />
-                <Text style={styles.buttonSocialText}>Continue com Facebook</Text>
               </TouchableOpacity>
             </>
           )}
-
         </View>
       </ScrollView>
     </View>
@@ -192,52 +225,13 @@ export default function Principal() {
 
 const styles = StyleSheet.create({
   wrapper: { flex: 1 },
-
-  container: {
-    flex: 1,
-    backgroundColor: '#0b0f2a',
-  },
-
-  menu: {
-    position: 'absolute',
-    top: 50,
-    left: 20,
-    zIndex: 20,
-  },
-
-  top: {
-    paddingTop: 100,
-    paddingHorizontal: 25,
-  },
-
-  logoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 30,
-  },
-
-  img_logo: {
-    width: 35,
-    height: 35,
-    marginRight: 10,
-  },
-
-  logoText: {
-    color: '#fff',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-
-  title: {
-    color: '#fff',
-    fontSize: 28,
-    fontWeight: 'bold',
-  },
-
-  subtitle: {
-    color: '#ccc',
-    marginTop: 10,
-  },
+  container: { flex: 1, backgroundColor: '#0b0f2a' },
+  top: { paddingTop: 100, paddingHorizontal: 25 },
+  logoRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 30 },
+  img_logo: { width: 35, height: 35, marginRight: 10 },
+  logoText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  title: { color: '#fff', fontSize: 28, fontWeight: 'bold' },
+  subtitle: { color: '#ccc', marginTop: 10 },
 
   card: {
     backgroundColor: '#f5f5f5',
@@ -261,15 +255,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
 
-  tab: {
-    flex: 1,
-    padding: 10,
-  },
+  tab: { flex: 1, padding: 10 },
 
-  tabText: {
-    textAlign: 'center',
-    color: '#777',
-  },
+  tabText: { textAlign: 'center', color: '#777' },
 
   tabTextActive: {
     textAlign: 'center',
@@ -277,11 +265,7 @@ const styles = StyleSheet.create({
     color: '#000',
   },
 
-  label: {
-    marginTop: 10,
-    marginBottom: 5,
-    color: '#555',
-  },
+  label: { marginTop: 10, marginBottom: 5, color: '#555' },
 
   input: {
     backgroundColor: '#fff',

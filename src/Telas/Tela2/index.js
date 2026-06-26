@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   },
 
   connected: {
-    color: '#00FF7F',
+    color: '#000000ff',
     fontSize: 12,
     textAlign: 'right',
   },
